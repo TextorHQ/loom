@@ -1,0 +1,80 @@
+// Loom's own parts. The landscape (TextorHQ/architecture) holds Loom
+// itself and the links to the products that use it.
+import { textor, github-pages } from 'textor'
+
+model {
+  tokens = store 'tokens.json' {
+    #open
+    description 'Every value: palette steps, colour roles, type, space, motion'
+    link https://github.com/TextorHQ/loom/blob/main/tokens/tokens.json
+  }
+  build = component 'Token build' {
+    #open
+    technology 'Node, scripts/build.mjs'
+    description 'Writes every generated file from tokens.json, or fails when one is stale'
+  }
+  web-tokens = store 'tokens.css' {
+    #open
+    description 'Custom properties for the web, in dist/'
+  }
+  ios-colors = store 'Loom.xcassets' {
+    #open
+    description 'Colour sets for iOS, in dist/ios/'
+  }
+  android-colors = store 'loom_colors.xml' {
+    #open
+    description 'Colour resources for Android, in dist/android/'
+  }
+  css = component 'loom.css' {
+    #open
+    technology 'CSS'
+    description 'Base styles and one file per component, the package entry point'
+  }
+  components = store 'Component pages' {
+    #open
+    description 'One Markdown page per component, with a live HTML example'
+  }
+  stitch = component 'Stitch' {
+    #open
+    technology 'JavaScript, lib/stitch.mjs'
+    description 'The thread pattern helper, exported as @textorhq/loom/stitch'
+  }
+  logo = component 'Logo build' {
+    #open
+    technology 'Node, scripts/logo.mjs'
+    description 'Draws the warp mark from logo/mark.json'
+  }
+  docs = component 'Docs site' {
+    #open
+    technology 'Astro'
+    description 'loom.textorhq.com: rules, principles, tokens and components'
+    link https://loom.textorhq.com
+  }
+  tests = component 'Tests' {
+    #open
+    technology 'node --test'
+    description 'Contrast floors in both themes, stale files, undefined properties, complete pages'
+  }
+
+  tokens -[builds]-> build 'read by'
+  build -[builds]-> web-tokens 'writes'
+  build -[builds]-> ios-colors 'writes'
+  build -[builds]-> android-colors 'writes'
+  build -[builds]-> components 'writes token tables into'
+  css -[uses]-> web-tokens 'imports'
+  docs -[uses]-> components 'renders'
+  docs -[uses]-> css 'styled by'
+  tests -[uses]-> tokens 'checks'
+  tests -[uses]-> components 'checks'
+  docs -[publishes]-> github-pages 'loom.textorhq.com'
+  tokens -[uses]-> textor.brand 'palette and type from'
+}
+
+views {
+  view loom {
+    title 'Inside Loom'
+    description 'How one tokens.json becomes CSS, iOS and Android colours, and the docs'
+    include *, textor.brand
+    exclude textor
+  }
+}
