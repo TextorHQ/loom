@@ -1,0 +1,52 @@
+---
+import { getCollection } from "astro:content";
+import { groups } from "../../../lib/components.mjs";
+import { docGroups } from "../nav";
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  source: string;
+}
+const { title, description, source } = Astro.props;
+const path = Astro.url.pathname;
+const docs = await getCollection("docs");
+const titleOf = (id: string) => {
+  const d = docs.find((x) => x.id === id);
+  if (!d) throw new Error(`src/nav.ts names docs/${id}.md, which does not exist`);
+  return d.rendered?.metadata?.headings?.[0]?.text ?? id;
+};
+for (const d of docs) {
+  if (!docGroups.some((g) => g.ids.includes(d.id))) throw new Error(`docs/${d.id}.md is not in src/nav.ts`);
+}
+const components = await getCollection("components");
+---
+
+<Base title={title} description={description}>
+  <div class="container docs">
+    <nav class="side" aria-label="Pages">
+      {docGroups.map((g) => (
+        <>
+          <p class="label">{g.name}</p>
+          <ul>
+            {g.ids.map((id) => <li><a href={`/${id}/`} aria-current={path === `/${id}/` ? "page" : undefined}>{titleOf(id)}</a></li>)}
+          </ul>
+        </>
+      ))}
+      <p class="label"><a href="/components/">Components</a></p>
+      {groups.map((g) => {
+        const list = components.filter((c) => c.data.group === g).sort((a, b) => a.data.title.localeCompare(b.data.title));
+        return list.length > 0 && (
+          <ul aria-label={g}>
+            {list.map((c) => <li><a href={`/components/${c.id}/`} aria-current={path === `/components/${c.id}/` ? "page" : undefined}>{c.data.title}</a></li>)}
+          </ul>
+        );
+      })}
+    </nav>
+    <main id="main" class="doc">
+      <slot />
+      <p class="doc-foot">This page is <a href={`https://github.com/TextorHQ/loom/blob/main/${source}`}>{source}</a> on GitHub. <a href={`https://github.com/TextorHQ/loom/edit/main/${source}`}>Suggest a change</a>.</p>
+    </main>
+  </div>
+</Base>

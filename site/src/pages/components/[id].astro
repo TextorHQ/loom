@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from "astro:content";
+import { exampleOf } from "../../../../lib/components.mjs";
+import Docs from "../../layouts/Docs.astro";
+
+export async function getStaticPaths() {
+  const list = await getCollection("components");
+  return list.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, status, group } = entry.data;
+const usedBy = (entry.data["used-by"] ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+const names: Record<string, string> = { website: "the Textor website", mordant: "Mordant" };
+---
+
+<Docs title={title} description={summary} source={`components/${entry.id}.md`}>
+  <div class="page-head">
+    <p class="kicker">{group}</p>
+    <h1 class="page-title">{title}</h1>
+    <p class="lead">{summary}</p>
+    <dl class="facts facts-inline">
+      <div><dt>Status</dt><dd>{status}</dd></div>
+      {usedBy.length > 0 && <div><dt>Used by</dt><dd>{usedBy.map((u) => names[u] ?? u).join(" and ")}</dd></div>}
+    </dl>
+  </div>
+  <section class="example" aria-label={`${title}, live example`} set:html={exampleOf(entry.body ?? "")} />
+  <div class="prose">
+    <Content />
+  </div>
+</Docs>

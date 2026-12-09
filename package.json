@@ -1,0 +1,23 @@
+{
+  "name": "@textorhq/loom",
+  "version": "0.1.0",
+  "description": "The design system Textor and its projects share: tokens, components, rules and principles.",
+  "license": "MIT",
+  "type": "module",
+  "repository": { "type": "git", "url": "git+https://github.com/TextorHQ/loom.git" },
+  "homepage": "https://github.com/TextorHQ/loom#readme",
+  "files": ["css", "dist", "fonts", "lib", "tokens"],
+  "exports": {
+    ".": "./css/loom.css",
+    "./css/*": "./css/*",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./stitch": "./lib/stitch.mjs",
+    "./fonts/*": "./fonts/*"
+  },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,19 @@
+/* One main button per screen: ink fill. Every other button is quiet. An action inside text is a word button. */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--control); padding: 0 var(--space-5);
+  border: var(--stroke-strong) solid var(--accent); border-radius: var(--corner);
+  background: var(--accent); color: var(--on-accent);
+  font-family: var(--font-sans); font-size: var(--text-md); font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease), border-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease);
+}
+.button:hover { background: var(--muted); border-color: var(--muted); }
+.button-quiet { background: transparent; color: var(--ink); border-color: var(--ink); }
+.button-quiet:hover { background: var(--raised); border-color: var(--ink); }
+.button:disabled, .button[aria-disabled="true"] { background: var(--line); border-color: var(--line); color: var(--muted); cursor: not-allowed; }
+.button-quiet:disabled, .button-quiet[aria-disabled="true"] { background: transparent; border-color: var(--line-strong); }
+.button[aria-pressed="true"] { background: transparent; border-color: var(--bad); color: var(--bad); }
+.button-word { display: inline; min-height: 0; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: var(--stroke-underline); text-underline-offset: 0.18em; cursor: pointer; }
+.button-word:hover { background: none; text-decoration-thickness: var(--stroke-underline-hover); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+@media (max-width: 40rem) { .actions .button { flex: 1 1 100%; } }

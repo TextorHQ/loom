@@ -1,0 +1,9 @@
+/* A list of things to open, such as posts: under an ink rule, parted by hairlines, the whole row is the link. */
+.entries { border-top: var(--stroke-strong) solid var(--ink); }
+.entries > li { border-bottom: var(--stroke-hair) solid var(--line); }
+.entries > li > a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-7); padding-block: var(--space-6); color: var(--ink); text-decoration: none; }
+.entry-title { grid-column: 1; font-family: var(--font-display); font-weight: 600; font-size: var(--text-title); line-height: var(--leading-heading); max-width: 36ch; }
+.entry-desc { grid-column: 1; color: var(--muted); max-width: 62ch; }
+.entry-meta { grid-column: 2; grid-row: 1 / span 2; display: grid; justify-items: end; align-content: start; gap: var(--space-1); color: var(--muted); font-size: var(--text-sm); white-space: nowrap; }
+.entries > li > a:hover .entry-title { text-decoration: underline; text-decoration-thickness: var(--stroke-underline-hover); text-underline-offset: 0.18em; }
+@media (max-width: 48rem) { .entries > li > a { grid-template-columns: minmax(0, 1fr); } .entry-meta { grid-column: 1; grid-row: auto; display: flex; gap: var(--space-3); } }

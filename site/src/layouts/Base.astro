@@ -1,0 +1,80 @@
+---
+import "../../../css/loom.css";
+import "../site.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "The design system Textor and its projects share." } = Astro.props;
+const path = Astro.url.pathname;
+const places = [
+  { href: "/principles/", name: "Principles" },
+  { href: "/rules/", name: "Rules" },
+  { href: "/color/", name: "Foundations" },
+  { href: "/components/", name: "Components" },
+];
+const current = (href: string) => (href === "/color/" ? ["/color/", "/type/", "/space/", "/motion/", "/words/", "/accessibility/", "/platforms/"].includes(path) : path.startsWith(href));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === "Loom" ? "Loom, the Textor design system" : `${title} · Loom`}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <script is:inline>
+      const t = localStorage.getItem("loom-theme");
+      if (t) document.documentElement.dataset.theme = t;
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="site-head">
+      <nav class="nav-bar container" aria-label="Main">
+        <a class="brand" href="/">
+          <img class="only-light" src="/brand/symbol.svg" alt="" width="28" height="28" />
+          <img class="only-dark" src="/brand/symbol-paper.svg" alt="" width="28" height="28" />
+          <span class="brand-name">LOOM</span>
+        </a>
+        <ul>
+          {places.map((p) => <li><a href={p.href} aria-current={current(p.href) ? "page" : undefined}>{p.name}</a></li>)}
+        </ul>
+      </nav>
+    </header>
+    <slot />
+    <div class="container">
+      <footer class="footer">
+        <div class="footer-brand">
+          <p><strong>Loom</strong> is the design system Textor and its projects share. Made in the open by <a href="https://textorhq.com">Textor</a>.</p>
+          <div class="theme-switch">
+            <span>Theme</span>
+            <button class="button-word" type="button" data-theme-set="light">Light</button>
+            <button class="button-word" type="button" data-theme-set="dark">Dark</button>
+            <button class="button-word" type="button" data-theme-set="">Follow the system</button>
+          </div>
+        </div>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="https://github.com/TextorHQ/loom">Code on GitHub</a></li>
+            <li><a href="https://github.com/TextorHQ/loom/issues">Issues</a></li>
+            <li><a href="https://github.com/TextorHQ/values/blob/main/VALUES.md">Values</a></li>
+          </ul>
+        </nav>
+        <p class="footer-legal">Code and docs MIT. Fonts SIL Open Font License 1.1.</p>
+      </footer>
+    </div>
+    <script is:inline>
+      for (const b of document.querySelectorAll("[data-theme-set]")) {
+        b.addEventListener("click", () => {
+          const t = b.dataset.themeSet;
+          if (t) { document.documentElement.dataset.theme = t; localStorage.setItem("loom-theme", t); }
+          else { delete document.documentElement.dataset.theme; localStorage.removeItem("loom-theme"); }
+        });
+      }
+    </script>
+  </body>
+</html>

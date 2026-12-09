@@ -1,0 +1,8 @@
+.footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-5) var(--space-6); align-items: center; padding-block: var(--space-7); border-top: var(--stroke-hair) solid var(--line); color: var(--muted); font-size: var(--text-sm); }
+.footer-brand { display: grid; gap: var(--space-3); }
+.footer-brand img, .footer-brand svg { height: 28px; width: auto; }
+.footer ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); margin-inline: calc(-1 * var(--space-2)); }
+.footer ul a { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--space-2); color: var(--muted); }
+.footer ul a:hover { color: var(--ink); }
+.footer-legal { grid-column: 1 / -1; }
+@media (max-width: 48rem) { .footer { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,2 @@
+.stats { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); font-size: var(--text-sm); color: var(--muted); }
+.stat-value { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; line-height: var(--leading-heading); color: var(--ink); font-variant-numeric: tabular-nums; }

@@ -1,0 +1,5 @@
+/* Headings are Fraunces 600. The class sets the size; the element sets the level. */
+.display { font-size: var(--text-display); line-height: 1; letter-spacing: -0.02em; max-width: 13ch; }
+.page-title { font-size: var(--text-page); line-height: 1.04; max-width: 20ch; }
+.section-title { font-size: var(--text-section); max-width: 22ch; }
+.title { font-size: var(--text-title); line-height: var(--leading-heading); }

@@ -1,0 +1,2 @@
+.lead { font-size: var(--text-lead); line-height: 1.5; color: var(--muted); max-width: 52ch; }
+.lead a { color: var(--ink); }

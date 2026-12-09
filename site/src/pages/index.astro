@@ -1,0 +1,100 @@
+---
+import { getCollection } from "astro:content";
+import { groups } from "../../../lib/components.mjs";
+import { svg } from "../../../lib/stitch.mjs";
+import tokens from "../../../dist/tokens.json";
+import Base from "../layouts/Base.astro";
+
+const components = await getCollection("components");
+const principles = [
+  ["Text is the design", "Decide what a screen says before how it looks."],
+  ["Show what is true", "Never hide what a product does with a person's data."],
+  ["Meaning is never colour alone", "A state is a word. Colour repeats it."],
+  ["Depth from greys, not effects", "A level up is one grey step. No shadows."],
+  ["Ours where it matters", "Everything else belongs to the platform."],
+  ["Everyone can use it", "Contrast, targets and motion are floors the tests check."],
+];
+const grounds = ["paper", "raised", "card", "card-raised", "selected", "line", "line-strong", "muted", "ink", "panel"] as const;
+const color = tokens.color as Record<string, { light: string; dark: string; use: string }>;
+const counts = Object.fromEntries(groups.map((g) => [g, components.filter((c) => c.data.group === g).length]));
+---
+
+<Base title="Loom">
+  <main id="main" class="container">
+    <div class="page-head">
+      <p class="kicker">The Textor design system</p>
+      <h1 class="display">One cloth for every thread.</h1>
+      <p class="lead">Loom is the design system Textor and its projects share: the tokens, {components.length} components, the rules and the principles behind the Textor website and Mordant. People, coding agents and outside contributors all build from it.</p>
+      <div class="actions">
+        <a class="button" href="/components/">See the components</a>
+        <a class="button button-quiet" href="/principles/">Read the principles</a>
+      </div>
+      <Fragment set:html={svg("one cloth", { className: "stitch home-stitch" })} />
+      <p class="stitch-caption">The stitch spells “one cloth” in Morse code.</p>
+    </div>
+
+    <section class="stack" aria-labelledby="principles">
+      <h2 class="section-title" id="principles">Principles</h2>
+      <ul class="home-grid">
+        {principles.map(([t, d]) => <li class="card"><h3 class="title">{t}</h3><p class="muted">{d}</p></li>)}
+      </ul>
+      <a class="link-more" href="/principles/">All eight principles</a>
+    </section>
+
+    <section class="stack home-section" aria-labelledby="palette">
+      <h2 class="section-title" id="palette">Greys, not hues</h2>
+      <p class="lead">Each colour is a role with a light and a dark value. Every text pair meets WCAG 4.5:1, body text 7:1, and the tests check it.</p>
+      <ul class="swatches">
+        {grounds.map((r) => (
+          <li class="swatch">
+            <span class="swatch-chip" data-role={r}></span>
+            <code>{r}</code>
+            <span class="muted">{color[r].light} · {color[r].dark}</span>
+          </li>
+        ))}
+      </ul>
+      <a class="link-more" href="/color/">Colour</a>
+    </section>
+
+    <section class="stack home-section" aria-labelledby="parts">
+      <h2 class="section-title" id="parts">What is in it</h2>
+      <div class="scroll">
+        <table class="table">
+          <thead><tr><th scope="col">Part</th><th scope="col">What it holds</th></tr></thead>
+          <tbody>
+            <tr><td><a href="/rules/">Rules</a></td><td>25 rules for every surface, short enough to quote in a review</td></tr>
+            <tr><td><a href="/color/">Foundations</a></td><td>Colour, type, space, motion, words, accessibility and platforms</td></tr>
+            <tr><td><a href="/components/">Components</a></td><td>{groups.filter((g) => counts[g]).map((g) => `${g} (${counts[g]})`).join(", ")}</td></tr>
+            <tr><td><a href="/agents/">For agents</a></td><td>How a coding agent builds a Textor screen and proposes a change</td></tr>
+            <tr><td><a href="/products/">For products</a></td><td>What a product may add. Stricter than Loom, never looser</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel home-section" aria-labelledby="use">
+      <h2 class="section-title" id="use">Use it</h2>
+      <p class="lead">On the web, install it at an exact tag and import one stylesheet. On iOS and Android, copy the colour assets.</p>
+      <pre class="code-panel"><code>npm install --save-exact github:TextorHQ/loom#v0.1.0</code></pre>
+      <div class="actions">
+        <a class="button" href="/platforms/">Platforms</a>
+        <a class="button button-quiet" href="https://github.com/TextorHQ/loom">Code on GitHub</a>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .home-section { margin-top: var(--space-9); }
+  .home-stitch { width: min(100%, 360px); margin-top: var(--space-6); }
+  .swatch-chip[data-role="paper"] { background: var(--paper); }
+  .swatch-chip[data-role="raised"] { background: var(--raised); }
+  .swatch-chip[data-role="card"] { background: var(--card); }
+  .swatch-chip[data-role="card-raised"] { background: var(--card-raised); }
+  .swatch-chip[data-role="selected"] { background: var(--selected); }
+  .swatch-chip[data-role="line"] { background: var(--line); }
+  .swatch-chip[data-role="line-strong"] { background: var(--line-strong); }
+  .swatch-chip[data-role="muted"] { background: var(--muted); }
+  .swatch-chip[data-role="ink"] { background: var(--ink); }
+  .swatch-chip[data-role="panel"] { background: var(--panel); }
+</style>

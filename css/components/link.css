@@ -1,0 +1,4 @@
+/* A link is told by its underline, never by colour alone. */
+a { color: var(--accent); text-decoration-thickness: var(--stroke-underline); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: var(--stroke-underline-hover); }
+.link-more { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; }
