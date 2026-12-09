@@ -1,13 +1,13 @@
 ---
 title: Logo
-summary: The Textor needle and a project's name, from the files in TextorHQ/brand, at a set height.
+summary: "The Textor needle, or a project's own mark beside its name, from the logo files, at a set height."
 group: Brand
 status: stable
 used-by: website, mordant
 ---
 # Logo
 
-The Textor needle and a project's name, from the files in TextorHQ/brand, at a set height.
+The Textor needle, or a project's own mark beside its name, from the logo files, at a set height.
 
 ## Use it for
 
@@ -23,7 +23,7 @@ The Textor needle and a project's name, from the files in TextorHQ/brand, at a s
 
 1. Symbol: the needle through cloth, on a 64 grid.
 2. Name: Fraunces SemiBold capitals, tracking +10, outlined. In the Textor lockup, the eye of the needle is cut through the first T.
-3. A project's lockup is the needle beside the project's name, from the same rules.
+3. Each project has its own mark in the needle's style, on the same grid and the same cloth line: Mordant's drop, Loom's warp. Its lockup has the same geometry as Textor's, with the name in Fraunces SemiBold, mixed case.
 
 ## Rules
 

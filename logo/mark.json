@@ -1,0 +1,108 @@
+{
+  "name": "The warp",
+  "idea": "Three warp threads on a loom, with a strip of cloth woven across them: over the first, under the second, over the third. Loom is the frame every Textor thread is woven on.",
+  "style": "Drawn on the Textor needle's 64 grid with its parts: solid shapes in one ink, free ends fully rounded like the needle's head, cut ends softened by 1.2, and a gap of 4 between parts. The cloth sits on the needle's own line, 36 to 46, and its outer pieces are 14 wide, as in the Textor and Mordant marks. The three threads take the room the needle and the drop take, 18 to 46.",
+  "grid": 64,
+  "soft": 1.2,
+  "mark": [
+    {
+      "part": "warp, over",
+      "x": 18,
+      "y": 4,
+      "w": 6,
+      "h": 56,
+      "ends": "round"
+    },
+    {
+      "part": "warp, under, top",
+      "x": 29,
+      "y": 4,
+      "w": 6,
+      "h": 28,
+      "ends": "round-top"
+    },
+    {
+      "part": "warp, under, foot",
+      "x": 29,
+      "y": 50,
+      "w": 6,
+      "h": 10,
+      "ends": "round-bottom"
+    },
+    {
+      "part": "warp, over",
+      "x": 40,
+      "y": 4,
+      "w": 6,
+      "h": 56,
+      "ends": "round"
+    },
+    {
+      "part": "cloth",
+      "x": 0,
+      "y": 36,
+      "w": 14,
+      "h": 10,
+      "ends": "soft"
+    },
+    {
+      "part": "cloth",
+      "x": 28,
+      "y": 36,
+      "w": 8,
+      "h": 10,
+      "ends": "soft"
+    },
+    {
+      "part": "cloth",
+      "x": 50,
+      "y": 36,
+      "w": 14,
+      "h": 10,
+      "ends": "soft"
+    }
+  ],
+  "compact": [
+    {
+      "part": "warp, over",
+      "x": 9,
+      "y": 6,
+      "w": 10,
+      "h": 52,
+      "ends": "round"
+    },
+    {
+      "part": "warp, under, top",
+      "x": 27,
+      "y": 6,
+      "w": 10,
+      "h": 25,
+      "ends": "round-top"
+    },
+    {
+      "part": "warp, under, foot",
+      "x": 27,
+      "y": 50,
+      "w": 10,
+      "h": 8,
+      "ends": "round-bottom"
+    },
+    {
+      "part": "warp, over",
+      "x": 45,
+      "y": 6,
+      "w": 10,
+      "h": 52,
+      "ends": "round"
+    },
+    {
+      "part": "cloth",
+      "x": 23,
+      "y": 35,
+      "w": 18,
+      "h": 11,
+      "ends": "soft"
+    }
+  ],
+  "compactNote": "Under 32 px: thicker threads and only the middle piece of cloth, so the weave still reads at 16 px."
+}

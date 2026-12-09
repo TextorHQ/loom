@@ -1,8 +1,7 @@
 /* The docs site's own frame. Built only from Loom roles and steps. */
 .site-head { border-bottom: var(--stroke-hair) solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--tap); color: var(--ink); text-decoration: none; }
-.brand img { width: 28px; height: auto; }
-.brand-name { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; letter-spacing: 0.04em; line-height: 1; }
+.brand img { height: 32px; width: auto; }
 
 .docs { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--space-8); padding-block: var(--space-7) var(--space-9); }
 .side { position: sticky; top: var(--space-5); align-self: start; max-height: calc(100vh - var(--space-7)); overflow-y: auto; font-size: var(--text-sm); }

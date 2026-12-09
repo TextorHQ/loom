@@ -70,7 +70,7 @@ Every part Textor and its projects share. Each page has the same sections in the
 
 | Component | What it is for | Status | Used by |
 | --- | --- | --- | --- |
-| [Logo](logo.md) | The Textor needle and a project's name, from the files in TextorHQ/brand, at a set height. | stable | website, mordant |
+| [Logo](logo.md) | The Textor needle, or a project's own mark beside its name, from the logo files, at a set height. | stable | website, mordant |
 | [Stitch](stitch.md) | The running stitch. A line of short and long stitches that spells a true sentence in Morse code. | stable | website, mordant |
 <!-- /tokens:components -->
 

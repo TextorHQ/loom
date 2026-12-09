@@ -56,6 +56,10 @@ test("generated files match the tokens", () => {
   execFileSync("node", ["scripts/build.mjs", "--check"], { cwd: root, stdio: "pipe" });
 });
 
+test("the logo files match logo/mark.json and logo/wordmark.json", () => {
+  execFileSync("node", ["scripts/logo.mjs", "--check"], { cwd: root, stdio: "pipe" });
+});
+
 test("every custom property a stylesheet reads is defined", () => {
   const defined = new Set([...readFileSync(`${root}dist/tokens.css`, "utf8").matchAll(/--([a-z0-9-]+):/g), ...allCss.matchAll(/--([a-z0-9-]+):/g)].map((m) => m[1]));
   for (const file of cssFiles) {
