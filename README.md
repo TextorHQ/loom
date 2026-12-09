@@ -56,4 +56,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Agents: read [AGENTS.md](AGENTS.m
 
 ## Licence
 
-Code, styles and docs are MIT. The fonts are under the SIL Open Font License 1.1 (`fonts/OFL-*.txt`). The Textor and Mordant names and logos are not covered by either licence.
+Copyright © 2026 Textor and contributors. Code, styles and docs are under the [Apache License 2.0](LICENSE). The fonts are under the SIL Open Font License 1.1 (`fonts/OFL-*.txt`). The Textor, Mordant and Loom names and logos are not covered by either licence.
