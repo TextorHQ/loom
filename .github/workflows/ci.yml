@@ -14,6 +14,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The architecture/ model parses against the shared Textor landscape, and
+  # architecture/README.md matches it.
+  architecture:
+    uses: TextorHQ/architecture/.github/workflows/check.yml@c8f89f484923c85c9d67c4ab1cc34330b0bf7f4f # main
+    permissions:
+      contents: read
+
   # Contrast floors, stale generated files, complete component pages. No dependencies.
   test:
     runs-on: ubuntu-latest
