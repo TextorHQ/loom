@@ -15,6 +15,7 @@ The design system Textor and its projects share: one set of tokens, components, 
 | [`tokens/tokens.json`](tokens/tokens.json) | Every shared value, once. The source of everything in `dist/` |
 | [`css/`](css) | The stylesheet: base, fonts and one file per component |
 | [`dist/`](dist) | Generated: `tokens.css`, `tokens.json`, iOS colour assets, Android colour resources |
+| [`logo/`](logo) | The Loom mark and lockup, drawn by `scripts/logo.mjs` in the style of the Textor needle |
 | [`lib/stitch.mjs`](lib/stitch.mjs) | Draws the running stitch: a sentence in Morse code |
 | [`fonts/`](fonts) | Fraunces 600 and Hanken Grotesk 400 and 600, under the SIL Open Font License |
 | [`site/`](site) | The docs site, built from the folders above |

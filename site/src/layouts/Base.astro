@@ -24,7 +24,7 @@ const current = (href: string) => (href === "/color/" ? ["/color/", "/type/", "/
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title === "Loom" ? "Loom, the Textor design system" : `${title} · Loom`}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/brand/loom-favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={new URL(path, Astro.site)} />
     <script is:inline>
       const t = localStorage.getItem("loom-theme");
@@ -36,9 +36,8 @@ const current = (href: string) => (href === "/color/" ? ["/color/", "/type/", "/
     <header class="site-head">
       <nav class="nav-bar container" aria-label="Main">
         <a class="brand" href="/">
-          <img class="only-light" src="/brand/symbol.svg" alt="" width="28" height="28" />
-          <img class="only-dark" src="/brand/symbol-paper.svg" alt="" width="28" height="28" />
-          <span class="brand-name">LOOM</span>
+          <img class="only-light" src="/brand/loom-lockup.svg" alt="Loom" width="142" height="32" />
+          <img class="only-dark" src="/brand/loom-lockup-dark.svg" alt="Loom" width="142" height="32" />
         </a>
         <ul>
           {places.map((p) => <li><a href={p.href} aria-current={current(p.href) ? "page" : undefined}>{p.name}</a></li>)}
