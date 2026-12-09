@@ -1,0 +1,7 @@
+/* Facts: a name and a value, in rows. A definition list. */
+.facts { display: grid; gap: var(--space-3); font-size: var(--text-sm); }
+.facts > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-4); }
+.facts dt { color: var(--muted); }
+.facts-inline { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-7); }
+.facts-inline > div { display: block; }
+@media (max-width: 48rem) { .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; } }

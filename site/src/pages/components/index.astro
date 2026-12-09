@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import { exampleOf, groups } from "../../../../lib/components.mjs";
+import Docs from "../../layouts/Docs.astro";
+
+const list = await getCollection("components");
+---
+
+<Docs title="Components" description="Every part Textor and its projects share, drawn live with the real stylesheet." source="components/README.md">
+  <div class="page-head">
+    <p class="kicker">Catalog</p>
+    <h1 class="page-title">Components</h1>
+    <p class="lead">Every part Textor and its projects share, drawn live with the real stylesheet. Each page says when to use it, how it is built, and how it works on the web, iOS and Android.</p>
+  </div>
+  {groups.map((g) => {
+    const items = list.filter((c) => c.data.group === g).sort((a, b) => a.data.title.localeCompare(b.data.title));
+    return items.length > 0 && (
+      <section class="catalog-group" aria-labelledby={`g-${g}`}>
+        <h2 class="section-title" id={`g-${g}`}>{g}</h2>
+        {items.map((c) => (
+          <article class="catalog-item" aria-labelledby={`c-${c.id}`}>
+            <div class="stack">
+              <h3 class="title" id={`c-${c.id}`}><a href={`/components/${c.id}/`}>{c.data.title}</a></h3>
+              <p class="muted">{c.data.summary}</p>
+            </div>
+            <div class="example" set:html={exampleOf(c.body ?? "")} />
+          </article>
+        ))}
+      </section>
+    );
+  })}
+</Docs>

@@ -1,0 +1,5 @@
+/* The page: a centred container with a gutter, and a reading column no wider than the measure. */
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.column { max-width: var(--measure); }
+.page-head { display: grid; gap: var(--space-4); padding-block: var(--space-9) var(--space-7); }
+.stack { display: grid; gap: var(--space-5); align-content: start; }

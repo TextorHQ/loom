@@ -1,0 +1,3 @@
+/* The running stitch takes the colour of the text around it. One per surface. */
+.stitch { display: block; color: var(--ink); max-width: 100%; height: auto; }
+.stitch-caption { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--muted); }

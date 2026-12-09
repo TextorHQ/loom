@@ -1,0 +1,2 @@
+.skip { position: absolute; left: var(--space-4); top: var(--space-4); z-index: 10; padding: var(--space-3) var(--space-4); background: var(--accent); color: var(--on-accent); font-weight: 600; transform: translateY(-300%); }
+.skip:focus-visible { transform: none; }

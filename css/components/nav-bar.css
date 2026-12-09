@@ -1,0 +1,9 @@
+/* The top bar: the logo on the leading edge, then a few places. The current place is ink, 600, underlined. No fill. */
+.nav-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); padding-block: var(--space-4); }
+.nav-bar-home { display: inline-flex; align-items: center; min-height: var(--tap); }
+.nav-bar-home img, .nav-bar-home svg { height: 32px; width: auto; }
+.nav-bar ul { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.nav-bar ul a { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--space-3); color: var(--muted); font-size: var(--text-sm); text-decoration: none; white-space: nowrap; }
+.nav-bar ul a:hover { color: var(--ink); text-decoration: underline; }
+.nav-bar ul a[aria-current="page"] { color: var(--ink); font-weight: 600; text-decoration: underline; }
+@media (max-width: 40rem) { .nav-bar ul { gap: 0; } .nav-bar ul a { padding-inline: var(--space-2); } }

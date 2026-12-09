@@ -1,0 +1,4 @@
+/* A message says what happened, in a sentence. Colour repeats the word and never replaces it. */
+.message { font-size: var(--text-sm); min-height: 1.6em; }
+.message-ok { color: var(--ok); }
+.message-bad { color: var(--bad); font-weight: 600; }

@@ -1,0 +1,15 @@
+/* Long reading: a post, a doc page, a value. */
+.prose { max-width: 68ch; font-size: 1.1875rem; line-height: var(--leading-prose); }
+.prose > * + * { margin-top: var(--space-5); }
+.prose h2 { font-size: clamp(1.625rem, 1vw + 1.25rem, 2.125rem); margin-top: var(--space-8); max-width: 30ch; }
+.prose h3 { font-size: var(--text-title); margin-top: var(--space-7); }
+.prose h2 + *, .prose h3 + * { margin-top: var(--space-4); }
+.prose ul { list-style: disc; padding-left: var(--space-5); }
+.prose ol { list-style: decimal; padding-left: var(--space-5); }
+.prose li + li { margin-top: var(--space-2); }
+.prose blockquote { margin: 0; padding-left: var(--space-5); border-left: var(--stitch) solid var(--ink); font-family: var(--font-serif); }
+@media (max-width: 48rem) { .prose { font-size: var(--text-md); } }
+.prose table { width: 100%; border-collapse: collapse; border-top: var(--stroke-strong) solid var(--ink); font-size: var(--text-sm); line-height: 1.5; }
+.prose th, .prose td { padding: var(--space-3) var(--space-4) var(--space-3) 0; border-bottom: var(--stroke-hair) solid var(--line); text-align: left; vertical-align: top; }
+.prose th { color: var(--muted); font-weight: 600; }
+.prose .table-scroll { overflow-x: auto; }

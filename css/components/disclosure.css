@@ -1,0 +1,7 @@
+/* An action that needs a second step opens under its own name. Nothing hides by itself. */
+.disclosure > summary { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); font-weight: 600; color: var(--accent); cursor: pointer; list-style: none; }
+.disclosure > summary::-webkit-details-marker { display: none; }
+.disclosure > summary::before { content: "+"; display: inline-grid; place-items: center; width: 1em; font-family: var(--font-mono); }
+.disclosure[open] > summary::before { content: "\2212"; }
+.disclosure > :not(summary) { margin-top: var(--space-3); }
+.disclosure-danger > summary { color: var(--muted); }

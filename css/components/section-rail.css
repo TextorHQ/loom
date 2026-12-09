@@ -1,0 +1,13 @@
+/* A section with the margin rail: its number and label on one baseline, then the stitch beside the body.
+ * Read top to bottom, the stitch words on one page spell one sentence. */
+.rail-section {
+  display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: baseline;
+  padding-top: var(--space-8);
+  background: linear-gradient(var(--line), var(--line)) no-repeat right top / calc(100% - var(--rail)) var(--stroke-hair);
+}
+.rail-n { grid-column: 1; grid-row: 1; font-size: var(--text-label); font-weight: 600; line-height: var(--leading-body); font-variant-numeric: tabular-nums; color: var(--muted); }
+.rail-section > .kicker { grid-column: 2; grid-row: 1; }
+.rail { grid-column: 1; grid-row: 2; align-self: start; padding-top: var(--space-5); color: var(--ink); }
+.rail .stitch { width: 8px; margin-left: 4px; }
+.rail-body { grid-column: 2; grid-row: 2; align-self: start; min-width: 0; padding-block: var(--space-5) var(--space-10); }
+@media (max-width: 40rem) { .rail-section { padding-top: var(--space-7); } .rail .stitch { width: 6px; margin-left: 2px; } .rail-body { padding-bottom: var(--space-8); } }

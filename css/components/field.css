@@ -1,0 +1,16 @@
+/* A field: label above, the box, then a hint or an error. Its edge is line-strong, so its shape can be seen. */
+.field { display: grid; gap: var(--space-2); max-width: var(--measure); }
+.field-label { font-size: var(--text-label); font-weight: 600; color: var(--ink); }
+.field-hint { font-size: var(--text-sm); color: var(--muted); }
+.field-error { font-size: var(--text-sm); font-weight: 600; color: var(--bad); }
+.input, .select, .textarea {
+  width: 100%; min-height: var(--control); padding: var(--space-2) var(--space-3);
+  border: var(--stroke-strong) solid var(--line-strong); border-radius: var(--corner);
+  background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: var(--text-md);
+}
+.textarea { min-height: 8rem; padding: var(--space-3) var(--space-4); line-height: 1.55; resize: vertical; }
+.input-serif, .textarea-serif { font-family: var(--font-serif); font-size: var(--text-lg); background: var(--raised); }
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible { border-color: var(--ink); outline-offset: 2px; }
+.input[aria-invalid="true"], .select[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: var(--bad); }
+.input:disabled, .select:disabled, .textarea:disabled { background: var(--raised); color: var(--muted); cursor: not-allowed; }
+.input::placeholder, .textarea::placeholder { color: var(--muted); opacity: 1; }

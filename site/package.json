@@ -1,0 +1,19 @@
+{
+  "name": "loom-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Loom docs site at loom.textorhq.com, built from the docs and components in this repo.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.3.10",
+    "astro": "7.4.14"
+  }
+}

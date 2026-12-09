@@ -1,0 +1,7 @@
+/* A table starts under a 1.5 px ink rule; rows part with hairlines. Wide tables scroll inside .scroll. */
+.scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; border-top: var(--stroke-strong) solid var(--ink); font-size: var(--text-sm); }
+.table caption { padding-bottom: var(--space-3); text-align: left; font-weight: 600; }
+.table th, .table td { padding: var(--space-3) var(--space-4) var(--space-3) 0; border-bottom: var(--stroke-hair) solid var(--line); text-align: left; vertical-align: top; }
+.table th { color: var(--muted); font-weight: 600; }
+.table td.num, .table th.num { text-align: right; font-variant-numeric: tabular-nums; }
