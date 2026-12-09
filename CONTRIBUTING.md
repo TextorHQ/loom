@@ -24,6 +24,12 @@ A change to what a principle, rule or token means needs a maintainer's approval 
 
 Follow [AGENTS.md](AGENTS.md) and [docs/words.md](docs/words.md). Commits are lowercase Conventional Commits.
 
+## Sign-off
+
+Loom takes contributions under the [Developer Certificate of Origin](https://developercertificate.org), not a contributor licence agreement. Sign off each commit with `git commit -s` to say you wrote it, or have the right to submit it, under the [Apache License 2.0](LICENSE). The sign-off email must match the commit's author. If an AI agent wrote the commit, you sign it off, because you answer for it.
+
+The `dco` check fails a pull request that has a commit without a sign-off. Fix it with `git rebase --signoff origin/main`, then push with `--force-with-lease`.
+
 ## Conduct
 
 Be kind and specific. Critique work, not people.

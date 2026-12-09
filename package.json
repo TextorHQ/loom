@@ -2,7 +2,7 @@
   "name": "@textorhq/loom",
   "version": "0.1.0",
   "description": "The design system Textor and its projects share: tokens, components, rules and principles.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "type": "module",
   "repository": {
     "type": "git",
