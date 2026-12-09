@@ -12,3 +12,4 @@ Loom is the design system Textor and its projects share. People, agents and outs
 - Changes to what a rule, principle or value means need a maintainer's approval in the pull request. Fixes to wording, links and typos do not.
 - Pin exact versions everywhere: npm with `--save-exact`, GitHub Actions by commit SHA with the tag in a comment.
 - Commits use lowercase Conventional Commits (`feat:`, `fix:`, `docs:`). `CHANGELOG.md` is built from them. A change that renames a class, a token or a heading is breaking: mark it `!`.
+- When a change adds, removes or rewires a part, update `architecture/` in the same pull request. `.claude/skills/architecture/SKILL.md` says how.
