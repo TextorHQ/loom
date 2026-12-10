@@ -17,6 +17,7 @@ graph TB
   Docs@{ shape: rectangle, label: "Docs site" }
   Tokens@{ shape: cylinder, label: "tokens.json" }
   Css@{ shape: rectangle, label: "loom.css" }
+  Agent@{ shape: rectangle, label: "Agent" }
   _textorGithub_pages@{ shape: rectangle, label: "GitHub Pages" }
   Build@{ shape: rectangle, label: "Token build" }
   _textorTextorBrand@{ shape: rectangle, label: "Brand" }
@@ -31,16 +32,19 @@ graph TB
   Build -. "`writes`" .-> Android_colors
   Build -. "`writes token tables into`" .-> Components
   Css -. "`imports`" .-> Web_tokens
+  Agent -. "`reads agent lights from`" .-> Web_tokens
   Docs -. "`styled by`" .-> Css
   Docs -. "`renders`" .-> Components
   Tests -. "`checks`" .-> Components
+  Docs -. "`brings agent figures to life with`" .-> Agent
+  Tests -. "`checks the bounce of`" .-> Agent
   Docs -. "`loom.textorhq.com`" .-> _textorGithub_pages
   Tokens -. "`palette and type from`" .-> _textorTextorBrand
   classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
-  class Stitch,Logo,Tests,Docs,Tokens,Css,Build,_textorTextorBrand,Web_tokens,Ios_colors,Android_colors,Components primary
+  class Stitch,Logo,Tests,Docs,Tokens,Css,Agent,Build,_textorTextorBrand,Web_tokens,Ios_colors,Android_colors,Components primary
   classDef gray fill:#737373,stroke:#525252,color:#fafafa
   class _textorGithub_pages gray
-  linkStyle 0,1,2,3,4,5,6,7,8,9,11 stroke:#8D8D8D,stroke-dasharray:8 4
-  linkStyle 10 stroke:#8D8D8D
+  linkStyle 0,1,2,3,4,5,6,7,8,9,10,11,12,14 stroke:#8D8D8D,stroke-dasharray:8 4
+  linkStyle 13 stroke:#8D8D8D
 ```
 

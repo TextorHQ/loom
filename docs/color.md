@@ -1,6 +1,6 @@
 # Colour
 
-Monochrome. Black, white and the greys between them. Depth comes from steps of grey: each level up is one step off the page. No shadows, no hue.
+Monochrome. Black, white and the greys between them. Depth comes from steps of grey: each level up is one step off the page. No shadows. The only hues that glow are [agent lights](#agent-lights).
 
 ## Roles
 
@@ -104,3 +104,21 @@ Roles name these steps. Most come from the brand; the rest are steps the product
 ## Hues a product adds
 
 A product may add hues that mean one thing in it, such as Mordant's five dyes for the families of memory. They live in the product's own tokens, follow [products](products.md), and never touch the logo.
+
+## Agent lights
+
+Each [agent](../components/agent.md) takes one light. It colours the agent's core and the glow around it, and nothing else on the screen. Two agents a person works with at once never share a light.
+
+<!-- tokens:agent -->
+| Light | Face | Body and glow | Eyes |
+| --- | --- | --- | --- |
+| `ember` | `#FFE2B8` | `#FF9A7A` | `#D9487A` |
+| `tide` | `#D2FAEC` | `#55C9B8` | `#2468A8` |
+| `iris` | `#ECE4FF` | `#9E86FF` | `#4B3CC4` |
+| `sun` | `#FFF3C4` | `#F2C14E` | `#A8601A` |
+| `fern` | `#E4F7CC` | `#8CCB62` | `#2F6E2A` |
+| `rose` | `#FFE0EC` | `#F28BB4` | `#A8336A` |
+<!-- /tokens:agent -->
+
+- A light is never the only sign of who or what. The agent's name and its state word sit beside it.
+- Never use a light for text, a button, a link or a state.

@@ -24,7 +24,7 @@ An inverted block for the one thing a page most wants a person to see. Every com
 
 1. Ground: `panel`, which is Ink on light pages and Graphite on dark ones.
 2. Text: `on-panel`; secondary text `on-panel-muted`; hairlines `panel-line`.
-3. 48 px padding, 32 px on phones. 2 px corner.
+3. 32 px padding, 24 px on phones. 16 px corner (`--surface`).
 4. Inside, the colour roles are reassigned, so a [button](button.md), [link](link.md) or [facts](facts.md) list needs no panel variant.
 
 ## Rules

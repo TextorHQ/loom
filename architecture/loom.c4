@@ -39,6 +39,11 @@ model {
     technology 'JavaScript, lib/stitch.mjs'
     description 'The thread pattern helper, exported as @textorhq/loom/stitch'
   }
+  agent = component 'Agent' {
+    #open
+    technology 'JavaScript, lib/agent.mjs'
+    description 'Draws an agent on a canvas: a glass shell, a glowing core with weight, exported as @textorhq/loom/agent'
+  }
   logo = component 'Logo build' {
     #open
     technology 'Node, scripts/logo.mjs'
@@ -64,6 +69,9 @@ model {
   css -[uses]-> web-tokens 'imports'
   docs -[uses]-> components 'renders'
   docs -[uses]-> css 'styled by'
+  docs -[uses]-> agent 'brings agent figures to life with'
+  agent -[uses]-> web-tokens 'reads agent lights from'
+  tests -[uses]-> agent 'checks the bounce of'
   tests -[uses]-> tokens 'checks'
   tests -[uses]-> components 'checks'
   docs -[publishes]-> github-pages 'loom.textorhq.com'

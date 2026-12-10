@@ -23,7 +23,7 @@ One whole thing a person can open, raised one level with a hairline edge. Never 
 ## Anatomy
 
 1. Ground: `card`, one level above the page. `card-raised` under the pointer.
-2. Edge: 1 px `line`. Corner 2 px. Padding 32 px.
+2. Edge: 1 px `line`. Corner 16 px (`--surface`). Padding 24 px.
 3. Content: a [title](heading.md), a line or two, and at most one link.
 
 ## Rules

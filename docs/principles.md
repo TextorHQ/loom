@@ -14,9 +14,11 @@ A screen never hides what a product does with a person's data, and never makes a
 
 A state is a word. Colour, line style and weight repeat the word; they never replace it. A link has an underline. A current place has weight and a line. A person who sees no colour reads the same screen.
 
-## 4. Depth from greys, not from effects
+## 4. Flat, lit only by agents
 
-The brand is monochrome. A level up is one grey step: paper, raised, card, card raised. No shadows, no gradients, no blur, no glass we drew ourselves. The only hues on a screen are ones a product gives a meaning to, such as Mordant's dyes.
+Surfaces are flat and monochrome. A level up is one grey step: paper, raised, card, card raised. No shadows, no gradients, no blur, no glass on a surface. Corners are soft.
+
+The only light on a screen comes from an [agent](../components/agent.md): a mind held in a hard glass shell, its core glowing inside and its light shining through the glass onto the page. That light says someone is here and at work. It never carries meaning on its own. Other hues appear only where a product gives them a meaning, such as Mordant's dyes.
 
 ## 5. Ours where it matters, theirs everywhere else
 

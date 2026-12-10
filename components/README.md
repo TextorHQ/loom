@@ -52,6 +52,7 @@ Every part Textor and its projects share. Each page has the same sections in the
 
 | Component | What it is for | Status | Used by |
 | --- | --- | --- | --- |
+| [Agent](agent.md) | A mind held in a hard glass shell. Its core glows and bounces inside, and its light shines through the glass. The only part of Loom that glows or moves. | proposed |  |
 | [Entry list](entry-list.md) | A list of things to open, such as posts or releases. Under an ink rule, parted by hairlines, the whole row is the link. | stable | website |
 | [Facts](facts.md) | Names and values in rows, such as a project's code, its latest post, or a memory's record. | stable | website, mordant |
 | [Stat](stat.md) | A number that matters, large, with what it counts written under it. | stable | mordant |

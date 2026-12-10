@@ -50,9 +50,11 @@ Use only these steps, as `--space-1` to `--space-10`, in px on the web, pt on iO
 | `--stroke-focus` | 2 |
 | `--stroke-underline` | 1 |
 | `--stroke-underline-hover` | 2 |
-| `--corner` | 2 |
+| `--corner` | 10 |
+| `--surface` | 16 |
 | `--round` | 999 |
 <!-- /tokens:stroke -->
 
-- Corners are 2 px on the web (`--corner`). Round (`--round`) is only for the [tag](../components/tag.md) and dots.
+- Corners are soft. Controls, fields and focus rings take `--corner`. Cards, panels, notes and code blocks take `--surface`. Round (`--round`) is for the [tag](../components/tag.md), dots and the [agent](../components/agent.md).
+- A part inside a surface takes a smaller corner than the surface, so the two curves sit evenly.
 - On phones, controls keep the platform's corners.
