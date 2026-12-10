@@ -110,3 +110,27 @@ test("the stitch spells what it is given", () => {
   assert.match(svg("hi", { label: "hi" }), /role="img" aria-label="hi"/);
   assert.match(svg("hi"), /aria-hidden="true"/);
 });
+
+test("an agent's core has weight, stays in its glass and shoves it when it hits", async () => {
+  const { step, reach, states, rest } = await import("../lib/agent.mjs");
+  const calm = () => 0.99;
+  let core = { x: 0, y: -reach, vx: 0, vy: 0, hit: 0, nx: 0, ny: 1, shove: 0 };
+  let hardest = 0;
+  for (let i = 0; i < 120; i++) {
+    core = step(core, "idle", 1 / 60, 1, calm);
+    assert.ok(Math.hypot(core.x, core.y) <= reach + 1e-9, "the core left the glass");
+    hardest = Math.max(hardest, core.shove);
+  }
+  assert.ok(hardest > 0.5, "a falling core hits the glass hard enough to shove it");
+  for (let i = 0; i < 600; i++) core = step(core, "idle", 1 / 60, 1, calm);
+  assert.ok(core.y > reach * 0.9, "with nothing pushing it, the core comes to rest low in the glass");
+  const leap = step(core, "done", 1 / 60, 1, calm, 3.4);
+  assert.ok(leap.vy < -2, "done makes the core leap");
+  assert.deepEqual(Object.keys(rest), Object.keys(states));
+});
+
+test("the agent page names every state word", async () => {
+  const { states } = await import("../lib/agent.mjs");
+  const page = readFileSync(`${root}components/agent.md`, "utf8");
+  for (const s of Object.values(states)) assert.ok(page.includes(s.word), `components/agent.md does not name "${s.word}"`);
+});

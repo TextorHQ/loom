@@ -23,6 +23,7 @@
     "./tokens.css": "./dist/tokens.css",
     "./tokens.json": "./dist/tokens.json",
     "./stitch": "./lib/stitch.mjs",
+    "./agent": "./lib/agent.mjs",
     "./fonts/*": "./fonts/*",
     "./logo/*": "./logo/*"
   },

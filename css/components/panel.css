@@ -3,7 +3,7 @@
   --paper: var(--panel); --raised: color-mix(in srgb, var(--on-panel) 8%, var(--panel));
   --ink: var(--on-panel); --muted: var(--on-panel-muted); --line: var(--panel-line); --line-strong: var(--on-panel-muted);
   --accent: var(--on-panel); --on-accent: var(--panel);
-  display: grid; gap: var(--space-5); padding: var(--space-7);
-  background: var(--panel); color: var(--on-panel); border-radius: var(--corner);
+  display: grid; gap: var(--space-5); padding: var(--space-6);
+  background: var(--panel); color: var(--on-panel); border-radius: var(--surface);
 }
-@media (max-width: 48rem) { .panel { padding: var(--space-6); } }
+@media (max-width: 48rem) { .panel { padding: var(--space-5); } }

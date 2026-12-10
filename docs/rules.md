@@ -24,9 +24,9 @@ A product may add stricter rules of its own. It may never loosen these. See [pro
 
 11. Space comes from the scale: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128.
 12. Text runs no wider than 680 px.
-13. Corners are 2 px on the web. Phones keep the platform's corners.
+13. Corners are soft: `--corner` (10 px) on controls, `--surface` (16 px) on cards, panels, notes and code. Phones keep the platform's corners.
 14. Hairlines are 1 px, strong rules and control edges 1.5 px, focus rings 2 px.
-15. No shadows, gradients, background pictures or blur.
+15. No shadows, gradients, background pictures or blur. The one exception is the light an [agent](../components/agent.md) gives off.
 
 ## Parts
 

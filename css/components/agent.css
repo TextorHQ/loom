@@ -1,0 +1,6 @@
+/* An agent: its figure, its name and its state word. The figure is the only part of Loom that glows or moves. */
+.agent { display: inline-flex; align-items: center; gap: var(--space-3); }
+.agent-figure { display: block; width: var(--space-8); height: var(--space-8); flex: none; }
+.agent-who { display: grid; line-height: var(--leading-heading); }
+.agent-name { font-weight: 600; color: var(--ink); }
+.agent-state { font-size: var(--text-label); color: var(--muted); }

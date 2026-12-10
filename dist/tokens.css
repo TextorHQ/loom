@@ -67,11 +67,32 @@
   --stroke-focus: 2px;
   --stroke-underline: 1px;
   --stroke-underline-hover: 2px;
-  --corner: 2px;
+  --corner: 10px;
+  --surface: 16px;
   --round: 999px;
   --dur-micro: 120ms;
   --dur-short: 200ms;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Agent lights. The only hues that glow. */
+  --agent-ember-light: #FFE2B8;
+  --agent-ember-mid: #FF9A7A;
+  --agent-ember-deep: #D9487A;
+  --agent-tide-light: #D2FAEC;
+  --agent-tide-mid: #55C9B8;
+  --agent-tide-deep: #2468A8;
+  --agent-iris-light: #ECE4FF;
+  --agent-iris-mid: #9E86FF;
+  --agent-iris-deep: #4B3CC4;
+  --agent-sun-light: #FFF3C4;
+  --agent-sun-mid: #F2C14E;
+  --agent-sun-deep: #A8601A;
+  --agent-fern-light: #E4F7CC;
+  --agent-fern-mid: #8CCB62;
+  --agent-fern-deep: #2F6E2A;
+  --agent-rose-light: #FFE0EC;
+  --agent-rose-mid: #F28BB4;
+  --agent-rose-deep: #A8336A;
 }
 
 :root[data-theme="light"] { color-scheme: light; }

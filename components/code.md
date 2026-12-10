@@ -22,7 +22,7 @@ Ids, keys, commands and code, in the reader's monospace.
 ## Anatomy
 
 1. `ui-monospace` at 0.9 em.
-2. Inline: a `raised` ground, 2 px corner.
+2. Inline: a `raised` ground and `--corner`. A block takes `--surface`.
 3. Block: `raised` ground, 16 px padding, scrolls sideways. `.code-panel` puts a block on an ink panel, for a front page.
 
 ## Rules

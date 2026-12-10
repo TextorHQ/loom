@@ -2,6 +2,7 @@
 @import url("../dist/tokens.css");
 @import url("./fonts.css");
 @import url("./base.css");
+@import url("./components/agent.css");
 @import url("./components/button.css");
 @import url("./components/card.css");
 @import url("./components/choice.css");

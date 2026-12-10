@@ -23,7 +23,7 @@ Lets a person type or pick a value. A label above, the box, then a hint or an er
 ## Anatomy
 
 1. Label: 15 px, weight 600, in `ink`. Always visible.
-2. Box: 48 px tall, 1.5 px edge in `line-strong`, 2 px corner, `paper` ground.
+2. Box: 48 px tall, 1.5 px edge in `line-strong`, 10 px corner (`--corner`), `paper` ground.
 3. Hint: under the box, 15 px, `muted`.
 4. Error: under the box, 15 px, weight 600, `bad`, and the box edge turns `bad`.
 5. Serif variant: `.input-serif` and `.textarea-serif`, on `raised`, for memory text, the ramble and the ask field.

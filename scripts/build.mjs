@@ -19,6 +19,7 @@ export function hexOf(role, theme) {
 }
 
 const roles = Object.keys(tokens.color);
+const lights = Object.entries(tokens.agent).filter(([n]) => !n.startsWith("$"));
 const px = (n) => `${n}px`;
 const ms = (n) => `${n}ms`;
 
@@ -43,6 +44,8 @@ function css() {
   for (const [name, v] of Object.entries(tokens.stroke)) lines.push(`  --stroke-${name}: ${px(v)};`);
   for (const [name, v] of Object.entries(tokens.radius)) lines.push(`  --${name}: ${px(v)};`);
   lines.push(`  --dur-micro: ${ms(tokens.motion.micro)};`, `  --dur-short: ${ms(tokens.motion.short)};`, `  --ease: ${tokens.motion.ease};`);
+  lines.push("", "  /* Agent lights. The only hues that glow. */");
+  for (const [name, l] of lights) for (const part of ["light", "mid", "deep"]) lines.push(`  --agent-${name}-${part}: ${l[part]};`);
   lines.push("}", "");
   lines.push(`:root[data-theme="light"] { color-scheme: light; }`, `:root[data-theme="dark"] { color-scheme: dark; }`, "");
   lines.push(`@media (max-width: 60rem) { :root { --gutter: ${px(tokens.size["gutter-tablet"])}; --rail: 64px; } }`);
@@ -103,6 +106,8 @@ const tables = {
     return [`### ${g}`, "", "| Component | What it is for | Status | Used by |", "| --- | --- | --- | --- |",
       ...list.map((c) => `| [${c.title}](${c.id}.md) | ${c.summary} | ${c.status} | ${c.usedBy.join(", ")} |`), ""];
   }).slice(0, -1),
+  agent: () => ["| Light | Face | Body and glow | Eyes |", "| --- | --- | --- | --- |",
+    ...lights.map(([n, l]) => `| \`${n}\` | ${swatch(l.light)} | ${swatch(l.mid)} | ${swatch(l.deep)} |`)],
   motion: () => ["| Token | Value |", "| --- | --- |", `| \`--dur-micro\` | ${tokens.motion.micro} ms |`, `| \`--dur-short\` | ${tokens.motion.short} ms |`, `| \`--ease\` | \`${tokens.motion.ease}\` |`],
 };
 function luminance(h) {
